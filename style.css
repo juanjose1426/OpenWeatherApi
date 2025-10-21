@@ -1,0 +1,284 @@
+:root {
+  --color-bg: #eaf4fc;
+  --color-card: #ffffff;
+  --color-text: #333;
+  --color-accent: #0077b6;
+  --color-accent-hover: #023e8a;
+  --color-temp: #d00000;
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  --border-radius: 16px;
+  --font-main: 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+/* Navegación */
+nav {
+  background-color: var(--color-accent);
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px var(--color-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav button {
+  background-color: white;
+  color: var(--color-accent);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+nav button:hover {
+  background-color: var(--color-accent-hover);
+  color: white;
+}
+
+/* Responsive menú */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  nav button {
+    width: 90%;
+  }
+}
+
+/* Contenedor principal */
+#root {
+  padding: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Buscador */
+.c-buscador {
+  width: 100%;
+  padding: 14px 24px;
+  margin-bottom: 30px;
+  border: 2px solid var(--color-accent);
+  border-radius: 30px;
+  font-size: 1.1em;
+}
+
+/* Rejilla de ciudades */
+.c-contenedor-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Tarjeta de clima */
+.c-lista-card {
+  background-color: var(--color-card);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px var(--color-shadow);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  grid-template-rows: auto auto;
+  gap: 10px 20px;
+  align-items: center;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.c-lista-card:hover {
+  transform: scale(1.03);
+}
+
+.c-lista-card img {
+  grid-row: span 2;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  justify-self: center;
+}
+
+.c-lista-card p {
+  margin: 0;
+  font-size: 1em;
+}
+
+.c-lista-card p:first-of-type {
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.c-lista-card p:nth-of-type(3) {
+  font-size: 1.4em;
+  font-weight: bold;
+  color: var(--color-temp);
+}
+
+/* Vista detallada */
+.c-detalle-ygo {
+  position: relative;
+  background-color: var(--color-card);
+  padding: 40px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 5px 15px var(--color-shadow);
+  max-width: 800px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.c-detalle-ygo img {
+  max-width: 120px;
+  margin-bottom: 20px;
+}
+
+.c-detalles-info {
+  text-align: left;
+  margin-top: 20px;
+}
+
+.c-detalles-info p {
+  margin: 10px 0;
+  font-size: 1.1em;
+}
+
+/* Informativa y original */
+.c-informativa-ygo,
+.c-original-ygo {
+  background-color: var(--color-card);
+  padding: 40px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 5px 15px var(--color-shadow);
+  max-width: 1000px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+/* Formulario personalizado */
+.c-formulario-original {
+  display: flex;
+  gap: 12px;
+  margin: 30px 0;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.c-formulario-original input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px;
+  border: 2px solid var(--color-accent);
+  border-radius: 30px;
+}
+
+.c-formulario-original button {
+  padding: 12px 24px;
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.c-formulario-original button:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* Botones de acción */
+.c-agregar-btn,
+.c-eliminar-btn {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.c-agregar-btn {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.c-agregar-btn:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.c-eliminar-btn {
+  background-color: #555;
+  color: white;
+}
+
+.c-eliminar-btn:hover {
+  background-color: #333;
+}
+
+.c-volver-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  z-index: 5;
+}
+
+.c-volver-btn:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* Estilo para el filtro de estado */
+#filtro-estado {
+  display: block;
+  margin: 1rem auto;
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  color: #333;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover y focus para consistencia con el buscador */
+#filtro-estado:hover,
+#filtro-estado:focus {
+  border-color: #0077cc;
+  box-shadow: 0 0 4px rgba(0, 119, 204, 0.3);
+  outline: none;
+}
+
+
+.c-barra-superior {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
